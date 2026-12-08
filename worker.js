@@ -7,6 +7,7 @@ const IMAGE_EXTENSIONS = new Map([
   ["image/webp", "webp"],
 ]);
 const MAX_AVATAR_BYTES = 10 * 1024 * 1024;
+const AVATAR_DOWNLOAD_SIZES = new Set(["128", "256", "512", "1024", "2048", "4096"]);
 const SECURITY_HEADERS = {
   "Cross-Origin-Opener-Policy": "same-origin",
   "Cross-Origin-Resource-Policy": "same-origin",
@@ -105,11 +106,20 @@ export default {
       }
 
       const userId = url.searchParams.get("userId")?.trim() || "";
+      const downloadRequested = url.searchParams.get("download") === "1";
+      const downloadSize = url.searchParams.get("size") ?? "4096";
 
       if (!/^\d{17,20}$/.test(userId)) {
         return jsonResponse(400, {
           code: "INVALID_USER_ID",
           error: "Enter a valid 17–20 digit Discord user ID.",
+        });
+      }
+
+      if (downloadRequested && !AVATAR_DOWNLOAD_SIZES.has(downloadSize)) {
+        return jsonResponse(400, {
+          code: "INVALID_AVATAR_SIZE",
+          error: "Choose a supported avatar size from 128 to 4096 pixels.",
         });
       }
 
@@ -177,8 +187,7 @@ export default {
         );
       }
 
-      const downloadRequested = url.searchParams.get("download") === "1";
-      avatarUrl.searchParams.set("size", downloadRequested ? "4096" : "512");
+      avatarUrl.searchParams.set("size", downloadRequested ? downloadSize : "512");
 
       if (!downloadRequested) {
         return jsonResponse(200, {

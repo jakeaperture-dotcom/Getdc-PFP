@@ -51,8 +51,8 @@
       href="https://getdcpfp.online/tools/discord-avatar-downloader/"
     />
     <title>Discord PFP Grabber, Downloader & Viewer | GetDC PFP</title>
-    <link rel="stylesheet" href="../../styles.css" />
-    <script type="module" src="../../avatar.js"></script>
+    <link rel="stylesheet" href="../../styles.css?v=20261208" />
+    <script type="module" src="../../avatar.js?v=20261208"></script>
   </head>
 
   <body>
@@ -90,12 +90,6 @@
             Discord user ID
           </label>
           <div class="form-row">
-            <button
-              id="lookup-button"
-              type="submit"
-            >
-              Look up
-            </button>
             <input
               id="discord-user-id"
               name="discordUserId"
@@ -109,6 +103,7 @@
               placeholder="Enter a Discord user ID"
               aria-describedby="lookup-error"
             />
+            <button id="lookup-button" type="submit">Look up</button>
           </div>
           <p
             id="lookup-error"
@@ -117,18 +112,23 @@
           ></p>
         </form>
 
-        <a
-          id="download-button"
-          hidden
-          download
-        >
-          <img
-            src="../../assets/download-simple.svg"
-            alt=""
-            aria-hidden="true"
-          />
-          Download avatar
-        </a>
+        <div id="avatar-actions" class="avatar-actions" hidden>
+          <label for="avatar-size">
+            Download size
+            <select id="avatar-size">
+              <option value="128">128 px</option>
+              <option value="256">256 px</option>
+              <option value="512">512 px</option>
+              <option value="1024">1024 px</option>
+              <option value="2048">2048 px</option>
+              <option value="4096" selected>4096 px</option>
+            </select>
+          </label>
+          <a id="download-button" download>
+            <img src="../../assets/download-simple.svg" alt="" aria-hidden="true" />
+            Download avatar
+          </a>
+        </div>
       </section>
 
       <section class="tutorial" aria-labelledby="tutorial-title">
@@ -266,10 +266,9 @@
 
         <ul class="coming-soon-list">
           <li>
-            <h3>Size and format options</h3>
+            <h3>Download format options</h3>
             <p>
-              Choose a resolution from 128px to 4096px and download as PNG,
-              JPG, WebP, or GIF when the avatar is animated.
+              Choose the file format for your download.
             </p>
           </li>
           <li>

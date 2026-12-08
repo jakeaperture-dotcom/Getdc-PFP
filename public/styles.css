@@ -433,11 +433,37 @@ h1 {
   text-align: left;
 }
 
-#download-button {
-  display: inline-flex;
+.avatar-actions {
+  display: grid;
   width: 100%;
   max-width: 32rem;
   margin-top: 1.25rem;
+  gap: 0.75rem;
+}
+
+.avatar-actions label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--discord-muted);
+  font-size: 0.875rem;
+}
+
+#avatar-size {
+  min-height: 2.75rem;
+  border: 1px solid var(--discord-border);
+  border-radius: 0.5rem;
+  background: var(--discord-surface);
+  padding: 0 0.65rem;
+  color: var(--discord-primary);
+  font: inherit;
+}
+
+#download-button {
+  display: inline-flex;
+  width: 100%;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
@@ -458,6 +484,7 @@ h1 {
 #avatar-button:focus-visible,
 #lookup-button:focus-visible,
 #download-button:focus-visible,
+#avatar-size:focus-visible,
 #avatar-dialog-close:focus-visible,
 #tutorial-toggle:focus-visible,
 summary:focus-visible {

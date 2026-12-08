@@ -16,6 +16,8 @@ const avatar = $("#avatar");
 const username = $("#username");
 const errorMessage = $("#lookup-error");
 const downloadButton = $("#download-button");
+const avatarActions = $("#avatar-actions");
+const avatarSize = $("#avatar-size");
 const avatarDialog = $("#avatar-dialog");
 const avatarDialogClose = $("#avatar-dialog-close");
 const fullAvatar = $("#full-avatar");
@@ -170,7 +172,7 @@ form.addEventListener("submit", async (event) => {
   const userId = input.value.trim();
 
   profile.hidden = true;
-  downloadButton.hidden = true;
+  avatarActions.hidden = true;
   if (avatarDialog.open) avatarDialog.close();
   avatarButton.removeAttribute("aria-label");
   delete avatarButton.dataset.avatarUrl;
@@ -230,9 +232,10 @@ form.addEventListener("submit", async (event) => {
     );
     fullAvatar.alt = `${user.username}'s full-size Discord avatar`;
     downloadButton.href = `${apiUrl}?userId=${userId}&download=1`;
+    updateDownloadSize();
 
     profile.hidden = false;
-    downloadButton.hidden = false;
+    avatarActions.hidden = false;
 
     if (!reduceMotion.matches) {
       animate(profile, {
@@ -273,6 +276,15 @@ form.addEventListener("submit", async (event) => {
     form.setAttribute("aria-busy", "false");
   }
 });
+
+function updateDownloadSize() {
+  if (!downloadButton.hasAttribute("href")) return;
+  const downloadUrl = new URL(downloadButton.href);
+  downloadUrl.searchParams.set("size", avatarSize.value);
+  downloadButton.href = downloadUrl.href;
+}
+
+avatarSize.addEventListener("change", updateDownloadSize);
 
 avatarButton.addEventListener("click", () => {
   fullAvatar.src = avatarButton.dataset.avatarUrl;
