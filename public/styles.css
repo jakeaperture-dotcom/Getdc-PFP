@@ -69,6 +69,51 @@ img {
   display: none !important;
 }
 
+footer {
+  padding: 0 1.25rem 1.5rem;
+  color: var(--discord-footer);
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+}
+
+footer details {
+  width: 100%;
+  max-width: 36rem;
+  margin: 0.25rem auto 0;
+}
+
+footer summary {
+  border-radius: 0.5rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--discord-border);
+  text-underline-offset: 0.25rem;
+}
+
+.terms {
+  margin-top: 0.75rem;
+  border: 1px solid var(--discord-border);
+  border-radius: 0.5rem;
+  background: var(--discord-surface);
+  padding: 1rem;
+  text-align: left;
+}
+
+.terms :where(p) + p {
+  margin-top: 0.75rem;
+}
+
+.terms a {
+  color: var(--discord-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.125rem;
+}
+
 .template-orbit {
   position: relative;
   isolation: isolate;
@@ -286,14 +331,14 @@ main {
   text-decoration: none;
 }
 
-.site-header nav a:hover,
-.site-header nav a[aria-current="page"] {
-  color: var(--discord-primary);
-}
-
 .site-header a:focus-visible {
   outline: 2px solid var(--discord-brand);
   outline-offset: 0.25rem;
+}
+
+.site-header nav a:hover,
+.site-header nav a[aria-current="page"] {
+  color: var(--discord-primary);
 }
 
 .tool {
@@ -413,11 +458,6 @@ h1 {
   background: var(--discord-brand-hover);
 }
 
-#lookup-button:active,
-#download-button:active {
-  transform: translateY(1px);
-}
-
 #lookup-button:disabled,
 #discord-user-id:disabled {
   cursor: wait;
@@ -471,6 +511,11 @@ h1 {
   text-decoration: none;
 }
 
+#lookup-button:active,
+#download-button:active {
+  transform: translateY(1px);
+}
+
 #download-button:hover {
   background: var(--discord-green-hover);
 }
@@ -479,25 +524,6 @@ h1 {
   width: 1.25rem;
   height: 1.25rem;
   filter: brightness(0) invert(1);
-}
-
-#avatar-button:focus-visible,
-#lookup-button:focus-visible,
-#download-button:focus-visible,
-#avatar-size:focus-visible,
-#avatar-dialog-close:focus-visible,
-#tutorial-toggle:focus-visible,
-summary:focus-visible {
-  outline: 2px solid var(--discord-brand);
-  outline-offset: 2px;
-}
-
-#avatar-button:focus-visible {
-  outline-offset: 4px;
-}
-
-#download-button:focus-visible {
-  outline-color: var(--discord-green);
 }
 
 .sr-only {
@@ -842,11 +868,11 @@ summary:focus-visible {
   max-width: 44rem;
 }
 
-.how-it-works-copy p:first-child {
+.how-it-works-copy p:where(:first-child) {
   margin-top: 0.75rem;
 }
 
-.how-it-works-copy p + p {
+.how-it-works-copy :where(p) + p {
   margin-top: 1rem;
 }
 
@@ -869,13 +895,6 @@ summary:focus-visible {
   line-height: 40px;
 }
 
-.coming-soon-heading > p:last-child {
-  margin: 16px 0 0;
-  color: var(--discord-muted);
-  font-size: 16px;
-  line-height: 24px;
-}
-
 .coming-soon-list {
   margin: 0;
   border-top: 1px solid var(--discord-border);
@@ -894,7 +913,8 @@ summary:focus-visible {
   line-height: 24px;
 }
 
-.coming-soon-list p {
+.coming-soon-list p,
+.coming-soon-heading > p:last-child {
   margin: 16px 0 0;
   color: var(--discord-muted);
   font-size: 16px;
@@ -960,55 +980,6 @@ summary:focus-visible {
   }
 }
 
-footer {
-  padding: 0 1.25rem 1.5rem;
-  color: var(--discord-footer);
-  font-size: 0.75rem;
-  line-height: 1.25rem;
-  text-align: center;
-}
-
-footer p {
-  margin: 0;
-}
-
-footer details {
-  width: 100%;
-  max-width: 36rem;
-  margin: 0.25rem auto 0;
-}
-
-footer summary {
-  border-radius: 0.5rem;
-  cursor: pointer;
-  text-decoration: underline;
-  text-decoration-color: var(--discord-border);
-  text-underline-offset: 0.25rem;
-}
-
-footer summary:hover {
-  color: var(--discord-primary);
-}
-
-.terms {
-  margin-top: 0.75rem;
-  border: 1px solid var(--discord-border);
-  border-radius: 0.5rem;
-  background: var(--discord-surface);
-  padding: 1rem;
-  text-align: left;
-}
-
-.terms p + p {
-  margin-top: 0.75rem;
-}
-
-.terms a {
-  color: var(--discord-primary);
-  text-decoration: underline;
-  text-underline-offset: 0.125rem;
-}
-
 #avatar-dialog {
   width: min(64rem, calc(100% - 2rem));
   max-width: none;
@@ -1052,6 +1023,29 @@ footer summary:hover {
 
 #avatar-dialog-close:hover {
   background: var(--discord-border);
+}
+
+#avatar-button:focus-visible,
+#lookup-button:focus-visible,
+#download-button:focus-visible,
+#avatar-size:focus-visible,
+#avatar-dialog-close:focus-visible,
+#tutorial-toggle:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--discord-brand);
+  outline-offset: 2px;
+}
+
+#avatar-button:focus-visible {
+  outline-offset: 4px;
+}
+
+#download-button:focus-visible {
+  outline-color: var(--discord-green);
+}
+
+footer summary:hover {
+  color: var(--discord-primary);
 }
 
 @media (min-width: 40rem) {
@@ -1114,7 +1108,7 @@ footer summary:hover {
     gap: 2.5rem;
   }
 
-  .how-it-works-copy p:first-child {
+  .how-it-works-copy p:where(:first-child) {
     margin-top: 0;
   }
 

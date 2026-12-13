@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 284" font-family="Segoe UI, sans-serif" fill="#fafaff">
+  <rect width="680" height="284" fill="#20213a"/>
+  <defs>
+    <g id="panel">
+      <rect width="302" height="236" rx="15" fill="#12131b"/>
+      <path d="M0 62H302" stroke="#343544"/>
+      <text x="23" y="98" font-size="16" letter-spacing="2" fill="#babbca">TEXT CHANNELS</text>
+      <text x="23" y="136" font-size="23" fill="#cacee0">#  welcome</text>
+      <text x="23" y="173" font-size="23" fill="#cacee0">#  general</text>
+    </g>
+  </defs>
+  <use href="#panel" x="24" y="24"/>
+  <use href="#panel" x="354" y="24"/>
+  <g font-size="23" font-weight="bold">
+    <text x="47" y="64" fill="#b0b7ff">New member</text>
+    <text x="377" y="64" fill="#90e8cc">Moderator</text>
+  </g>
+  <rect x="369" y="207" width="272" height="42" rx="7" fill="#233b38"/>
+  <text x="377" y="236" font-size="23" fill="#90e8cc">#  mod-chat</text>
+</svg>

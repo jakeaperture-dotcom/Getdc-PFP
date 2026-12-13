@@ -176,6 +176,7 @@ form.addEventListener("submit", async (event) => {
   if (avatarDialog.open) avatarDialog.close();
   avatarButton.removeAttribute("aria-label");
   delete avatarButton.dataset.avatarUrl;
+  downloadButton.removeAttribute("download");
   downloadButton.removeAttribute("href");
   avatar.removeAttribute("src");
   fullAvatar.removeAttribute("src");
@@ -231,6 +232,7 @@ form.addEventListener("submit", async (event) => {
       `View ${user.username}'s full-size avatar`,
     );
     fullAvatar.alt = `${user.username}'s full-size Discord avatar`;
+    downloadButton.download = "";
     downloadButton.href = `${apiUrl}?userId=${userId}&download=1`;
     updateDownloadSize();
 

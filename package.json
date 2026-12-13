@@ -1,0 +1,20 @@
+{
+  "name": "getdcpfp",
+  "private": true,
+  "scripts": {
+    "lint": "eslint worker.js public/*.js public/blog/*.js && stylelint public/styles.css public/blog/blog.css && html-validate \"public/**/*.html\"",
+    "check:seo": "python scripts/check_seo.py",
+    "build": "tailwindcss -i templates.pcss -o public/assets/templates.css --minify",
+    "test": "npm run lint && npm run check:seo"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "html-validate": "^11.28.0",
+    "stylelint": "^17.16.0",
+    "stylelint-config-recommended": "^18.0.0",
+    "tailwindcss": "^4.3.5"
+  }
+}

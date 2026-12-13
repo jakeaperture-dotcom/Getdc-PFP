@@ -1,41 +1,53 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta
       name="description"
-      content="Browse working Discord server templates, preview their channels and roles, and create a new server in one click."
-    />
-    <meta name="robots" content="index, follow" />
-    <meta name="application-name" content="GetDC" />
-    <meta name="google-adsense-account" content="ca-pub-6560790447495885" />
-    <meta name="color-scheme" content="dark" />
+      content="Browse working Discord server templates, preview their channels and roles, and create a new server in one click.">
+    <meta name="robots" content="index, follow">
+    <meta name="application-name" content="GetDC">
+    <meta name="google-adsense-account" content="ca-pub-6560790447495885">
+    <meta name="color-scheme" content="dark">
     <script
       async
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6560790447495885"
       crossorigin="anonymous"
     ></script>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="./styles.css?v=20260809-5" />
-    <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png" />
+    <link rel="stylesheet" href="/assets/templates.css">
+    <link rel="stylesheet" href="./styles.css?v=20261213">
+    <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png">
     <link
       rel="preload"
       href="./assets/fonts/manrope-latin-variable.woff2"
       as="font"
       type="font/woff2"
-      crossorigin
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="GetDC" />
-    <meta property="og:title" content="Discord Server Templates — Gaming, Community & More" />
+      crossorigin>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="GetDC">
+    <meta property="og:title" content="Discord Server Templates — Gaming &amp; Community">
     <meta
       property="og:description"
-      content="Browse working Discord server templates and create a new server with Discord's native template flow."
-    />
-    <meta property="og:url" content="https://getdcpfp.online/" />
-    <link rel="canonical" href="https://getdcpfp.online/" />
-    <title>Discord Server Templates — Gaming, Community & More | GetDC</title>
+      content="Browse working Discord server templates and create a new server with Discord's native template flow.">
+    <meta property="og:url" content="https://getdcpfp.online/">
+    <link rel="canonical" href="https://getdcpfp.online/">
+    <meta property="og:image" content="https://getdcpfp.online/blog/template-copy.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    <script type="application/ld+json">
+      {
+       "@context": "https://schema.org",
+       "@type": "WebSite",
+       "name": "GetDC",
+       "url": "https://getdcpfp.online/",
+       "description": "Browse working Discord server templates, preview their channels and roles, and create a new server in one click.",
+       "inLanguage": "en",
+       "image": "https://getdcpfp.online/blog/template-copy.png"
+     }
+    </script>
+    <title>Discord Server Templates — Gaming &amp; Community | GetDC</title>
     <script src="./app.js?v=20260809-4" defer></script>
   </head>
 
@@ -44,13 +56,14 @@
       <div class="mx-auto flex min-h-16 w-[calc(100%-2rem)] max-w-6xl items-center justify-between gap-6 sm:w-[calc(100%-3rem)]">
         <a
           class="rounded-sm text-lg font-extrabold tracking-[-0.04em] outline-none focus-visible:ring-2 focus-visible:ring-[var(--discord-brand)]"
-          href="./index.html"
+          href="/"
           aria-label="GetDC home"
         >GetDC</a>
-        <nav class="flex items-center gap-5" aria-label="Main navigation">
-          <a class="text-sm font-bold" aria-current="page" href="./index.html">Templates</a>
+        <nav class="flex items-center gap-3 sm:gap-5" aria-label="Main navigation">
+          <a class="text-sm font-bold" aria-current="page" href="/">Templates</a>
           <a class="hidden text-sm font-semibold text-[var(--discord-muted)] transition-colors hover:text-[var(--discord-primary)] sm:inline" href="#how-it-works">How it works</a>
-          <a class="text-sm font-semibold text-[var(--discord-muted)] transition-colors hover:text-[var(--discord-primary)]" href="./tools/discord-avatar-downloader/index.html">Avatar tool</a>
+          <a class="text-sm font-semibold text-[var(--discord-muted)] transition-colors hover:text-[var(--discord-primary)]" href="/tools/discord-avatar-downloader/">Avatar tool</a>
+          <a class="text-sm font-semibold text-[var(--discord-muted)] hover:text-[var(--discord-primary)]" href="/blog/">Blog</a>
         </nav>
       </div>
     </header>
@@ -63,7 +76,7 @@
               Discord server templates
             </p>
             <h1 class="max-w-3xl text-4xl leading-tight font-extrabold tracking-[-0.045em] sm:text-5xl">
-              Find a server setup that fits your community.
+              Find Discord server templates for your community.
             </h1>
             <p class="mt-5 max-w-2xl text-base leading-7 text-[var(--discord-muted)] sm:text-lg">
               Search a small, verified catalog, preview what is included, and open
@@ -78,11 +91,10 @@
               <label class="sr-only" for="template-search">Search templates</label>
               <input
                 id="template-search"
-                class="h-14 min-w-0 rounded-lg border border-[var(--discord-border-strong)] bg-[var(--discord-canvas)] px-4 text-[var(--discord-primary)] outline-none placeholder:text-[var(--discord-footer)] focus:border-[var(--discord-brand)] focus:ring-2 focus:ring-[var(--discord-brand)]/30 sm:flex-1"
+                class="h-14 min-w-0 rounded-lg border border-[var(--discord-border-strong)] bg-[var(--discord-canvas)] px-4 text-[var(--discord-primary)] outline-none placeholder:text-[var(--discord-footer)] focus:border-[var(--discord-brand)] focus:ring-2 focus:ring-[rgba(88,101,242,0.3)] sm:flex-1"
                 type="search"
                 autocomplete="off"
-                placeholder="Search for templates..."
-              />
+                placeholder="Search for templates...">
               <button
                 class="h-14 rounded-lg bg-[var(--discord-brand)] px-7 font-extrabold text-white transition-colors hover:bg-[var(--discord-brand-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--discord-brand)]"
                 type="submit"
@@ -91,7 +103,7 @@
 
             <div class="mt-8">
               <p class="mb-3 text-sm font-bold text-[var(--discord-muted)]">Or browse by category</p>
-              <div class="flex flex-wrap gap-2" aria-label="Filter templates by category">
+              <div class="flex flex-wrap gap-2" role="group" aria-label="Filter templates by category">
                 <button class="min-h-10 rounded-full border border-[var(--discord-border)] px-4 text-sm font-bold text-[var(--discord-muted)] transition hover:border-[var(--discord-brand)] hover:text-[var(--discord-primary)] aria-pressed:border-[var(--discord-brand)] aria-pressed:bg-[var(--discord-brand-soft)] aria-pressed:text-[var(--discord-primary)]" type="button" data-template-filter="all" aria-pressed="true">All</button>
                 <button class="min-h-10 rounded-full border border-[var(--discord-border)] px-4 text-sm font-bold text-[var(--discord-muted)] transition hover:border-[var(--discord-brand)] hover:text-[var(--discord-primary)] aria-pressed:border-[var(--discord-brand)] aria-pressed:bg-[var(--discord-brand-soft)] aria-pressed:text-[var(--discord-primary)]" type="button" data-template-filter="community" aria-pressed="false">Community</button>
                 <button class="min-h-10 rounded-full border border-[var(--discord-border)] px-4 text-sm font-bold text-[var(--discord-muted)] transition hover:border-[var(--discord-brand)] hover:text-[var(--discord-primary)] aria-pressed:border-[var(--discord-brand)] aria-pressed:bg-[var(--discord-brand-soft)] aria-pressed:text-[var(--discord-primary)]" type="button" data-template-filter="gaming" aria-pressed="false">Gaming</button>
@@ -217,7 +229,11 @@
           <div class="grid gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
             <div>
               <p class="mb-3 text-xs font-extrabold tracking-[0.12em] text-[var(--discord-brand)] uppercase">How it works</p>
-              <h2 id="how-title" class="text-3xl font-extrabold tracking-[-0.035em]">Discord creates the server.</h2>
+              <h2 id="how-title" class="text-3xl font-extrabold tracking-[-0.035em]">How to use a Discord server template</h2>
+              <p class="mt-4 text-[var(--discord-muted)]">
+                <a class="underline underline-offset-4" href="/blog/how-to-use-a-discord-server-template/">Follow the setup guide</a>
+                or learn <a class="underline underline-offset-4" href="/blog/how-to-copy-a-discord-server-template-without-admin/">when you need Manage Server permission</a>.
+              </p>
             </div>
             <ol class="space-y-5 text-[var(--discord-muted)]">
               <li><strong class="mr-3 text-[var(--discord-primary)]">01</strong>Choose a template.</li>
