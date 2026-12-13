@@ -50,10 +50,16 @@ export default {
       return jsonResponse(410, { code: "GONE", error: "This feature has been retired." });
     }
 
-    if (url.pathname === "/index.html") {
+    // Resolve legacy links and HTTP in one hop, retaining query parameters.
+    const isIndex = url.pathname.endsWith("/index.html");
+    const upgrade = url.hostname === "getdcpfp.online" && url.protocol === "http:" &&
+      (isIndex || url.pathname.endsWith("/"));
+    if (isIndex || upgrade) {
+      if (isIndex) url.pathname = url.pathname.slice(0, url.pathname.lastIndexOf("/") + 1);
+      if (upgrade) url.protocol = "https:";
       return new Response(null, {
         status: 308,
-        headers: { ...SECURITY_HEADERS, Location: "/" },
+        headers: { ...SECURITY_HEADERS, Location: url.href },
       });
     }
 

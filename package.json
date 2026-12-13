@@ -1,11 +1,12 @@
 {
   "name": "getdcpfp",
   "private": true,
+  "type": "module",
   "scripts": {
-    "lint": "eslint worker.js public/*.js public/blog/*.js && stylelint public/styles.css public/blog/blog.css && html-validate \"public/**/*.html\"",
+    "lint": "eslint worker.js public/*.js public/blog/*.js scripts/*.mjs && stylelint public/styles.css public/blog/blog.css && html-validate \"public/**/*.html\"",
     "check:seo": "python scripts/check_seo.py",
     "build": "tailwindcss -i templates.pcss -o public/assets/templates.css --minify",
-    "test": "npm run lint && npm run check:seo"
+    "test": "npm run lint && npm run check:seo && node --test scripts/redirects.test.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
